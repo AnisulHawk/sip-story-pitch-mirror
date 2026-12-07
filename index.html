@@ -59,11 +59,10 @@
   }
   .gate-badge{
     width:72px; height:72px; border-radius:50%;
-    background:var(--sip-yellow);
-    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
     margin:0 auto 18px;
-    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:15px;
   }
+  .gate-badge img{width:100%; height:100%; object-fit:cover;}
   .gate-card h1{font-size:24px; margin-bottom:8px;}
   .gate-card p{color:#555; font-size:14px; margin:0 0 22px;}
   .gate-form{display:flex; gap:8px; flex-wrap:wrap; justify-content:center;}
@@ -105,6 +104,9 @@
     letter-spacing:.06em; text-transform:uppercase; border-top:2px solid var(--ink-black);
     padding-top:10px;
   }
+  .hero-top{display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
+  .hero-logo{width:96px; height:96px; border-radius:50%; overflow:hidden; border:4px solid var(--ink-black); flex-shrink:0;}
+  .hero-logo img{width:100%; height:100%; object-fit:cover;}
 
   .belief-card{
     background:var(--ink-black); color:var(--warm-cream);
@@ -269,7 +271,7 @@
 <!-- ============ PASSWORD GATE ============ -->
 <div id="gate">
   <div class="gate-card">
-    <div class="gate-badge script">Sip</div>
+    <div class="gate-badge"><img src="assets/ig-logo.jpg" alt="The Sip Story logo" /></div>
     <h1>A quick password, then you're in.</h1>
     <p>This preview is just for The Sip Story team.</p>
     <form class="gate-form" id="gateForm" autocomplete="off">
@@ -287,7 +289,10 @@
   <!-- HERO -->
   <header class="hero">
     <div class="wrap">
-      <div class="display">THE SIP<br/>STORY</div>
+      <div class="hero-top">
+        <div class="hero-logo"><img src="assets/ig-logo.jpg" alt="The Sip Story logo" /></div>
+        <div class="display">THE SIP<br/>STORY</div>
+      </div>
       <p class="sub">Brand Strategy, Growth Roadmap &amp; Visual Identity for Dhaka's open-air beverage &amp; street-snack companion.</p>
       <span class="deck-tag">Prepared by Byte Size Theory — Pitch Portal</span>
     </div>
