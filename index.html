@@ -236,6 +236,26 @@
   .upload-box label{ display:inline-block; background:var(--ink); color:var(--yellow); padding:11px 22px; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; margin-top:10px; }
   .upload-note{font-size:11.5px; color:#999; margin-top:10px;}
 
+  .lb-img{cursor:zoom-in;}
+
+  #lightbox{position:fixed; inset:0; z-index:1200; background:rgba(16,14,8,.94); display:none; align-items:center; justify-content:center; padding:30px;}
+  #lightbox.open{display:flex;}
+  #lightbox .lb-stage{position:relative; max-width:min(1000px,92vw); max-height:88vh; width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;}
+  #lightbox img{max-width:100%; max-height:76vh; object-fit:contain; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.5);}
+  #lightbox .lb-caption{color:var(--cream); font-size:14px; text-align:center; max-width:640px;}
+  #lightbox .lb-close{position:absolute; top:-46px; right:0; background:none; border:none; color:var(--cream); font-size:30px; line-height:1; cursor:pointer; padding:6px 10px;}
+  #lightbox .lb-nav{position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.12); border:none; color:var(--cream); width:44px; height:44px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  #lightbox .lb-nav:hover{background:rgba(255,255,255,.22);}
+  #lightbox .lb-prev{left:-54px;}
+  #lightbox .lb-next{right:-54px;}
+  #lightbox .lb-count{color:#bdb6a3; font-size:12.5px; letter-spacing:.03em;}
+  @media (max-width:860px){
+    #lightbox .lb-prev{left:4px;}
+    #lightbox .lb-next{right:4px;}
+    #lightbox .lb-nav{top:auto; bottom:-56px; transform:none;}
+    #lightbox .lb-close{top:-40px;}
+  }
+
   footer{padding:30px 0 46px; text-align:center; font-size:11.5px; color:#9a9a94;}
 
   @media (max-width:860px){
@@ -288,7 +308,7 @@
         <span class="tagline-flag">The Sip Story</span>
       </div>
       <div class="hero-visual">
-        <img src="assets/hero.png" alt="Hand holding a Sip Story iced drink, open-air daylight" style="width:100%; height:100%; object-fit:cover; border-radius:24px; display:block;" />
+        <img class="lb-img" src="assets/hero.png" alt="Hand holding a Sip Story iced drink, open-air daylight" style="width:100%; height:100%; object-fit:cover; border-radius:24px; display:block;" />
       </div>
     </div>
   </header>
@@ -438,24 +458,24 @@
       <p class="lede" style="margin-top:22px;">Three directions, straight from the strategy deck — the client picks one, then at least three executed pieces get built in that direction.</p>
       <div class="route-strip">
         <div class="route">
-          <img src="assets/route1.webp" alt="Route 1 — Sun-Drenched Open-Air Daylight reference" />
+          <img class="lb-img" src="assets/route1.webp" alt="Route 1 — Sun-Drenched Open-Air Daylight reference" />
           <div class="caption"><div class="route-num">Route 01</div><h3>Sun-drenched open-air daylight</h3><p>Natural light, soft shadows, hand-in-frame, spontaneous adda feel.</p></div>
         </div>
         <div class="route">
-          <img src="assets/route2.webp" alt="Route 2 — Direct-Flash 35mm Night Adda reference" />
+          <img class="lb-img" src="assets/route2.webp" alt="Route 2 — Direct-Flash 35mm Night Adda reference" />
           <div class="caption"><div class="route-num">Route 02</div><h3>Direct-flash 35mm night adda</h3><p>Hard flash, product hyper-highlighted, candid faces in the background.</p></div>
         </div>
         <div class="route">
-          <img src="assets/route3.webp" alt="Route 3 — Hard-Shadow Pop-Color Studio reference" />
+          <img class="lb-img" src="assets/route3.webp" alt="Route 3 — Hard-Shadow Pop-Color Studio reference" />
           <div class="caption"><div class="route-num">Route 03</div><h3>Hard-shadow pop-color studio</h3><p>Chroma shoot, loud colour pop, human traces only — a hand, a watch.</p></div>
         </div>
       </div>
 
       <p class="lede" style="margin-top:24px;">Packaging &amp; on-ground collateral</p>
       <div class="pack-strip">
-        <div class="pack"><img src="assets/pack-cup.png" alt="Sip Story branded slush cup" style="width:100%; min-height:120px; object-fit:cover; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Slush cups</h4><p>Clear dome, yellow badge, Sharpie prompt + QR</p></div>
-        <div class="pack"><img src="assets/pack-cone.png" alt="Sip Story branded snack cone" style="width:100%; min-height:120px; object-fit:cover; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Snack cones</h4><p>Sip Yellow, built-in dip pocket, one-hand eating</p></div>
-        <div class="pack"><img src="assets/stall.jpg" alt="The Sip Story's branded pop-up stall at a live event" style="width:100%; min-height:120px; object-fit:cover; object-position:top; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Stall fascia</h4><p>Modular booth, combo boards, fest string lights</p></div>
+        <div class="pack"><img class="lb-img" src="assets/pack-cup.png" alt="Sip Story branded slush cup" style="width:100%; min-height:120px; object-fit:cover; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Slush cups</h4><p>Clear dome, yellow badge, Sharpie prompt + QR</p></div>
+        <div class="pack"><img class="lb-img" src="assets/pack-cone.png" alt="Sip Story branded snack cone" style="width:100%; min-height:120px; object-fit:cover; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Snack cones</h4><p>Sip Yellow, built-in dip pocket, one-hand eating</p></div>
+        <div class="pack"><img class="lb-img" src="assets/stall.jpg" alt="The Sip Story's branded pop-up stall at a live event" style="width:100%; min-height:120px; object-fit:cover; object-position:top; border-radius:14px; margin-bottom:10px; display:block;" /><h4>Stall fascia</h4><p>Modular booth, combo boards, fest string lights</p></div>
         <div class="pack"><div class="img-slot" style="min-height:120px;"><div class="tag">Client to supply</div></div><h4>Delivery kit</h4><p>Kraft bags, mood sticker seal, coasters</p></div>
       </div>
     </div>
@@ -551,6 +571,17 @@
   <footer>Prepared by Byte Size Theory for The Sip Story — private pitch preview, not for distribution.</footer>
 </div>
 
+<div id="lightbox">
+  <div class="lb-stage">
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" aria-label="Previous image">&#8249;</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-count" id="lbCount"></div>
+    <button class="lb-nav lb-next" aria-label="Next image">&#8250;</button>
+  </div>
+</div>
+
 <script>
 (function(){
   var PASSWORD = "sipstory2026";
@@ -617,6 +648,47 @@
       reader.readAsDataURL(file);
     });
     uploadInput.value = '';
+  });
+
+  var lbImages = Array.prototype.slice.call(document.querySelectorAll('.lb-img'));
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCaption = document.getElementById('lbCaption');
+  var lbCount = document.getElementById('lbCount');
+  var lbIndex = 0;
+
+  function openLightbox(i){
+    lbIndex = i;
+    showLbImage();
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+  }
+  function showLbImage(){
+    var el = lbImages[lbIndex];
+    lbImg.src = el.getAttribute('src');
+    lbImg.alt = el.getAttribute('alt') || '';
+    lbCaption.textContent = el.getAttribute('alt') || '';
+    lbCount.textContent = (lbIndex+1) + ' / ' + lbImages.length;
+  }
+  function lbNext(){ lbIndex = (lbIndex+1) % lbImages.length; showLbImage(); }
+  function lbPrev(){ lbIndex = (lbIndex-1+lbImages.length) % lbImages.length; showLbImage(); }
+
+  lbImages.forEach(function(el, i){
+    el.addEventListener('click', function(){ openLightbox(i); });
+  });
+  lightbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lightbox.querySelector('.lb-next').addEventListener('click', lbNext);
+  lightbox.querySelector('.lb-prev').addEventListener('click', lbPrev);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) { closeLightbox(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lightbox.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeLightbox(); }
+    if (e.key === 'ArrowRight') { lbNext(); }
+    if (e.key === 'ArrowLeft') { lbPrev(); }
   });
 })();
 </script>
